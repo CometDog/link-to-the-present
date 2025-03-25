@@ -1,0 +1,50 @@
+{
+  "name": "link-to-the-present",
+  "author": "Naomi",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Link to the Present",
+    "uuid": "a5423a58-2692-4204-9ed8-6a291aa34b70",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "aplite",
+      "basalt",
+      "diorite"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "messageKeys": [
+      "dummy"
+    ],
+    "resources": {
+      "media": [
+        {
+          "menuIcon": true,
+          "type": "png",
+          "name": "IMAGE_MENU_ICON",
+          "file": "AppIcon.png"
+        },
+        {
+          "type": "raw",
+          "name": "DATA_BASE_TILESHEET",
+          "file": "data/BaseTilesheet.bin"
+        },
+        {
+          "type": "raw",
+          "name": "DATA_OVERWORLD_TILESHEET",
+          "file": "data/OverworldTilesheet.bin"
+        },
+        {
+          "type": "raw",
+          "name": "DATA_SPRITES_TILESHEET",
+          "file": "data/SpritesTilesheet.bin"
+        }
+      ]
+    }
+  }
+}
