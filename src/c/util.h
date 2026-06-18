@@ -22,6 +22,12 @@
 #define CYCLE_LENGTH 8
 #define BACKGROUND_X_SPEED 3
 #define PLAYER_X_SPEED 2
+#elif defined(PBL_PLATFORM_EMERY)
+// The physical Pebble Time 2 runs faster than the emulator
+#define FRAME_DURATION 42 // target ~24 fps
+#define CYCLE_LENGTH 8
+#define BACKGROUND_X_SPEED 3
+#define PLAYER_X_SPEED 2
 #else
 // Diorite doesn't need to brute force speed and in fact needs to slow down a little
 #define FRAME_DURATION 10    // Attempted duration of a frame, in ~milliseconds (min 2)
