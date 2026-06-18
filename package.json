@@ -13,7 +13,9 @@
     "targetPlatforms": [
       "aplite",
       "basalt",
-      "diorite"
+      "diorite",
+      "emery",
+      "flint"
     ],
     "watchapp": {
       "watchface": true
