@@ -114,8 +114,8 @@ GBC_Graphics *init_gbc_graphics(Window *window) {
     // Plus Aplite can only really support 1 bank
     GBC_Graphics *graphics = GBC_Graphics_ctor(window, 1);
 
-#if defined(PBL_ROUND)
-    // "you will get instant (albeit a bit scuffed) round compatibility"
+#if defined(PBL_ROUND) || defined(PBL_PLATFORM_EMERY) || defined(PBL_PLATFORM_GABBRO)
+    // "you will get instant (albeit a bit scuffed) ... compatibility"
     // -- Link Sky
     GBC_Graphics_set_screen_bounds(graphics, GBC_SCREEN_BOUNDS_RECT);
 #else
