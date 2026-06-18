@@ -94,22 +94,30 @@
 #define GBC_POINT_TO_OFFSET(x, y) ((x) & (GBC_TILEMAP_WIDTH - 1)) + ((y) & (GBC_TILEMAP_HEIGHT - 1)) * GBC_TILEMAP_WIDTH ///> Converts an x, y point on a bg/window map to the tile/attrmap offset
 
 /** Predefined Screen boundaries for convenience*/
-#if defined(PBL_ROUND)
-    #define GBC_SCREEN_BOUNDS_FULL GRect(0, 0, 180, 180)     ///> Fullscreen
-    #define GBC_SCREEN_BOUNDS_LARGE GRect(2, 2, 176, 176)    ///> Largest size that maintains even number of tiles vertically and horizontally
+#if defined(PBL_PLATFORM_EMERY)
+    #define GBC_SCREEN_BOUNDS_FULL GRect(0, 2, 200, 224)     ///> Fullscreen to get the most pixels
+    #define GBC_SCREEN_BOUNDS_LARGE GRect(4, 2, 192, 224)    ///> Gets rid of the extra tile column on the x axis
+    #define GBC_SCREEN_BOUNDS_SQUARE GRect(28, 42, 144, 144) ///> Square to get more fps
+    #define GBC_SCREEN_BOUNDS_SMALL GRect(36, 48, 128, 128)  ///> Small square
+    #define GBC_SCREEN_BOUNDS_RECT GRect(28, 30, 144, 168)   ///> Dimensions of a rectangular Pebble
+#elif defined(PBL_PLATFORM_GABBRO)
+    #define GBC_SCREEN_BOUNDS_FULL GRect(0, 0, 260, 260)     ///> Fullscreen to get the most pixels
+    #define GBC_SCREEN_BOUNDS_LARGE GRect(2, 2, 256, 256)    ///> Makes it even to tiles
+    #define GBC_SCREEN_BOUNDS_SQUARE GRect(58, 58, 144, 144) ///> Square to get 60+ fps
+    #define GBC_SCREEN_BOUNDS_SMALL GRect(66, 66, 128, 128)  ///> Small square
+    #define GBC_SCREEN_BOUNDS_RECT GRect(58, 46, 144, 168)   ///> Dimensions of a rectangular Pebble
+#elif defined(PBL_PLATFORM_CHALK)
+    #define GBC_SCREEN_BOUNDS_FULL GRect(0, 0, 180, 180)     ///> Fullscreen to get the most pixels
+    #define GBC_SCREEN_BOUNDS_LARGE GRect(0, 18, 180, 144)   ///> Makes it even to tiles
+    #define GBC_SCREEN_BOUNDS_SQUARE GRect(18, 18, 144, 144) ///> Square to get 60+ fps
+    #define GBC_SCREEN_BOUNDS_SMALL GRect(26, 26, 128, 128)  ///> Small square
     #define GBC_SCREEN_BOUNDS_RECT GRect(18, 6, 144, 168)    ///> Dimensions of a rectangular Pebble
-    #define GBC_SCREEN_BOUNDS_SQUARE GRect(18, 18, 144, 144) ///> Square, equal number of tiles horizontal and vertical. Best fit for consistent viewing across all Pebbles.
-    #define GBC_SCREEN_BOUNDS_WIDE GRect(2, 18, 176, 144)    ///> Widescreen, square stretched horizontally to max even horizontal tiles
-    #define GBC_SCREEN_BOUNDS_TALL GRect(18, 2, 144, 176)    ///> Tallscreen, square stretched vertically to max even vertical tiles
-    #define GBC_SCREEN_BOUNDS_SMALL GRect(26, 26, 128, 128)  ///> Smaller square
 #else
-    #define GBC_SCREEN_BOUNDS_FULL GRect(0, 0, 144, 168)    ///> Fullscreen
-    #define GBC_SCREEN_BOUNDS_LARGE GRect(0, 4, 144, 160)   ///> Largest size that maintains even number of tiles vertically and horizontally
-    #define GBC_SCREEN_BOUNDS_RECT GRect(0, 0, 144, 168)    ///> Dimensions of a rectangular Pebble
-    #define GBC_SCREEN_BOUNDS_SQUARE GRect(0, 12, 144, 144) ///> Square, equal number of tiles horizontal and vertical. Best fit for consistent viewing across all Pebbles.
-    #define GBC_SCREEN_BOUNDS_WIDE GRect(0, 12, 144, 144)   ///> Widescreen, square stretched horizontally to max even horizontal tiles
-    #define GBC_SCREEN_BOUNDS_TALL GRect(0, 0, 144, 160)    ///> Tallscreen, square stretched vertically to max even vertical tiles
-    #define GBC_SCREEN_BOUNDS_SMALL GRect(8, 16, 128, 128)  ///> Smaller square
+    #define GBC_SCREEN_BOUNDS_FULL GRect(0, 0, 144, 168)     ///> Fullscreen to get the most pixels
+    #define GBC_SCREEN_BOUNDS_LARGE GRect(0, 4, 144, 160)    ///> Gets rid of the extra tile row on the y axis
+    #define GBC_SCREEN_BOUNDS_SQUARE GRect(0, 12, 144, 144)  ///> Square to get 60+ fps
+    #define GBC_SCREEN_BOUNDS_SMALL GRect(8, 16, 128, 128)   ///> Small square
+    #define GBC_SCREEN_BOUNDS_RECT GRect(0, 0, 144, 168)     ///> Dimensions of a rectangular Pebble
 #endif
 
 /** Colors for black and white palettes */
